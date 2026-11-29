@@ -350,6 +350,83 @@ footer p {
   }
  }
  
+/* GIGGS Listing Cards */
+.gig-card {
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #f4f8ff);
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gig-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(30, 64, 175, 0.12);
+}
+
+.gig-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.gig-card-header h3 {
+  margin: 0;
+  color: #1e3a8a;
+  font-size: 1.15rem;
+}
+
+.gig-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.gig-description {
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.gig-reward {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.gig-reward strong {
+  font-size: 1.25rem;
+  color: #1d4ed8;
+}
+
+.gig-card .primary {
+  width: 100%;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .gig-card {
+    padding: 16px;
+  }
+
+  .gig-card-header {
+    align-items: flex-start;
+  }
+}
+ 
 </style>
 </head>
 
