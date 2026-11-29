@@ -1633,60 +1633,40 @@ el("demoTotalAmount").textContent =
   `).join("");
 }
 
-  async function loadAdminReferrals() {
- if (roleName() !== "admin") return;
+  
+async function loadAdminReferrals() {
+  if (roleName() !== "admin") return;
 
- const {data,error} = await supabaseClient
-  .from("referrals")
-  .select("*")
-  .order("created_at",{ascending:false});
+  const {data,error} = await supabaseClient
+    .from("referrals")
+    .select("*")
+    .order("created_at",{ascending:false});
 
- if (error) {
-  el("adminReferralsList").textContent =
-   "Referral error: "+error.message;
-  return;
- }
-
- const referrals = data || [];
-
- el("adminReferralCount").textContent = referrals.length;
- if (profilesResult.error) {
-  el("adminUsersList").textContent =
-    "Users loading error: " + profilesResult.error.message;
-} else {
-  const users = profilesResult.data || [];
-
-  el("adminUsersList").innerHTML = users.length
-    ? users.map(u => `
-        <div class="item">
-          <h3>${escapeHTML(u.full_name || "GIGGS User")}</h3>
-          <p>Email: ${escapeHTML(u.email || "Not provided")}</p>
-          <p>Role: ${escapeHTML(u.role || "user")}</p>
-          <p>Verification: ${escapeHTML(u.verification_status || "unverified")}</p>
-          <p>Registered: ${
-            u.created_at
-              ? new Date(u.created_at).toLocaleDateString()
-              : "Unknown"
-          }</p>
-        </div>
-      `).join("")
-    : "<p>No registered users found.</p>";
- }
-
- el("adminReferralCommission").textContent =
-  "KSh "+(referrals.length*60).toLocaleString();
-
- el("adminReferralsList").innerHTML = referrals.length
-  ? referrals.map(r => `
-    <div class="item">
-     <p>Referral code: ${escapeHTML(r.referral_code)}</p>
-     <p>Status: ${escapeHTML(r.status)}</p>
-     <p>Date: ${escapeHTML(r.created_at)}</p>
-     <p>Demo commission: KSh 60</p>
-    </div>
-   `).join("")
-  : "<p>No referrals recorded yet.</p>";
+  if (error) {
+    el("adminReferralsList").textContent =
+      "Referral error: "+error.message;
+    return;
   }
+
+  const referrals = data || [];
+
+  el("adminReferralCount").textContent = referrals.length;
+
+  el("adminReferralCommission").textContent =
+    "KSh "+(referrals.length*60).toLocaleString();
+
+  el("adminReferralsList").innerHTML = referrals.length
+    ? referrals.map(r => `
+      <div class="item">
+        <p>Referral code: ${escapeHTML(r.referral_code)}</p>
+        <p>Status: ${escapeHTML(r.status)}</p>
+        <p>Date: ${escapeHTML(r.created_at)}</p>
+        <p>Demo commission: KSh 60</p>
+      </div>
+    `).join("")
+    : "<p>No referrals recorded yet.</p>";
+}
+
 
 async function reviewSubmission(id, status) {
   if (roleName() !== "admin") {
