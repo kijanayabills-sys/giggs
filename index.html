@@ -1280,6 +1280,42 @@ async function loadGigs() {
  `).join("");
 }
 
+  
+function filterGigs() {
+  const input = el("gigSearchInput");
+  const list = el("gigsList");
+
+  if (!input || !list) return;
+
+  const query = input.value.trim().toLowerCase();
+  const cards = list.querySelectorAll(".gig-card");
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const matches = card.textContent.toLowerCase().includes(query);
+
+    card.style.display = matches ? "" : "none";
+
+    if (matches) visibleCount++;
+  });
+
+  let emptyMessage = el("gigSearchEmpty");
+
+  if (!emptyMessage) {
+    emptyMessage = document.createElement("p");
+    emptyMessage.id = "gigSearchEmpty";
+    list.appendChild(emptyMessage);
+  }
+
+  emptyMessage.textContent =
+    query && visibleCount === 0
+      ? "No gigs match your search."
+      : "";
+
+  emptyMessage.style.display =
+    query && visibleCount === 0 ? "block" : "none";
+}
+  
 async function applyToGig(gigId) {
  if (!currentUser) {
   showPage("login");
