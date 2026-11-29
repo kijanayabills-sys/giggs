@@ -682,6 +682,15 @@ footer p {
 <div class="container">
 <h1>Explore Available Gigs</h1>
 <div class="notice">Rewards shown are indicative only.</div>
+ <div class="gig-search-panel">
+  <input
+    type="search"
+    id="gigSearchInput"
+    placeholder="Search gigs by title or description..."
+    oninput="filterGigs()"
+  >
+  <p class="small">Search available demo listings.</p>
+ </div>
 <div id="gigsList">Loading gigs...</div>
 <button class="secondary" onclick="showPage('dashboard')">Back to Dashboard</button>
 </div>
